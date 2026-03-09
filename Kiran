@@ -1,0 +1,561 @@
+f<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💗 Period Pamper Heart 💗</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c1 50%, #ff9eb5 100%);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main heart card */
+        .heart-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 30px 60px 30px;
+            padding: 40px 30px;
+            border: 3px solid white;
+            box-shadow: 0 30px 60px rgba(255, 105, 135, 0.4);
+            position: relative;
+            z-index: 1;
+            animation: cardGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { box-shadow: 0 30px 60px rgba(255, 105, 135, 0.4); }
+            50% { box-shadow: 0 40px 80px rgba(255, 77, 109, 0.6); }
+        }
+
+        /* Title */
+        h1 {
+            font-size: 2.5em;
+            color: white;
+            text-shadow: 3px 3px 0 #ff6b8b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Heart container */
+        .heart-wrapper {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 30px auto;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 20px 30px rgba(255, 77, 109, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            35% { transform: scale(1.2); }
+            45% { transform: scale(1.1); }
+            55% { transform: scale(1); }
+        }
+
+        /* Big heart SVG */
+        .big-heart {
+            width: 100%;
+            height: 100%;
+            fill: #ff4d6d;
+            transition: fill 0.3s;
+        }
+
+        .big-heart:hover {
+            fill: #ff3355;
+        }
+
+        /* Name inside heart */
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -30%);
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            animation: textGlow 2s ease-in-out infinite;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            50% { text-shadow: 0 0 20px white, 0 0 40px #ffb3c6; }
+        }
+
+        /* Message area */
+        .message-area {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 40px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 2px solid white;
+        }
+
+        .comfort-message {
+            font-size: 1.5em;
+            color: #a53860;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .sub-message {
+            font-size: 1.1em;
+            color: #872341;
+            font-style: italic;
+        }
+
+        /* Pamper buttons grid */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .pamper-btn {
+            background: white;
+            border: none;
+            padding: 15px 10px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #ff4d6d;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pamper-btn span {
+            font-size: 2em;
+        }
+
+        .pamper-btn:hover {
+            transform: translateY(-5px);
+            background: #ff4d6d;
+            color: white;
+            border-color: white;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Quote box */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 10px solid #ff4d6d;
+            text-align: left;
+        }
+
+        .quote {
+            font-size: 1.2em;
+            color: #4a3034;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .quote-author {
+            color: #a53860;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Period tips */
+        .tips-section {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .tips-title {
+            color: #a53860;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            list-style: none;
+        }
+
+        .tips-list li {
+            background: white;
+            padding: 12px;
+            border-radius: 25px;
+            color: #872341;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            color: white;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 2px #ff6b8b;
+        }
+
+        /* Name input section */
+        .name-input-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid white;
+        }
+
+        .name-input {
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: 3px solid #ffb6c1;
+            border-radius: 50px;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: #ff4d6d;
+        }
+
+        .update-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid white;
+            font-weight: 600;
+        }
+
+        .update-btn:hover {
+            background: #ff3355;
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .heart-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .heart-text {
+                font-size: 1.8em;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Surprise animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff8da1;
+            animation: confettiFall 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <!-- Name input section -->
+        <div class="name-input-section" id="nameSection">
+            <h2 style="color: #a53860; margin-bottom: 15px;">🌸 Create Your Heart 🌸</h2>
+            <input type="text" id="gfName" class="name-input" placeholder="Her name" value="Sarah">
+            <input type="text" id="yourName" class="name-input" placeholder="Your name" value="Alex">
+            <br>
+            <button class="update-btn" onclick="updateNames()">Create Heart 💗</button>
+        </div>
+
+        <!-- Main heart card -->
+        <div class="heart-card" id="heartCard">
+            <h1 id="greeting">🌸 Period Pamper Heart 🌸</h1>
+            
+            <!-- Heart with name -->
+            <div class="heart-wrapper">
+                <svg class="big-heart" viewBox="0 0 100 90">
+                    <path d="M50,85 C20,65 0,50 0,25 C0,10 15,0 30,10 C40,17 45,25 50,35 C55,25 60,17 70,10 C85,0 100,10 100,25 C100,50 80,65 50,85 Z"/>
+                </svg>
+                <div class="heart-text" id="heartName">Sarah</div>
+            </div>
+
+            <!-- Dynamic message area -->
+            <div class="message-area">
+                <div class="comfort-message" id="comfortMessage">You're so strong, Sarah!</div>
+                <div class="sub-message" id="subMessage">Take all the rest you need ❤️</div>
+            </div>
+
+            <!-- Quick pamper buttons -->
+            <div class="button-grid">
+                <button class="pamper-btn" onclick="pamper('massage')">
+                    <span>💆‍♀️</span> Massage
+                </button>
+                <button class="pamper-btn" onclick="pamper('chocolate')">
+                    <span>🍫</span> Chocolate
+                </button>
+                <button class="pamper-btn" onclick="pamper('cozy')">
+                    <span>🧣</span> Cozy
+                </button>
+                <button class="pamper-btn" onclick="pamper('music')">
+                    <span>🎵</span> Music
+                </button>
+                <button class="pamper-btn" onclick="pamper('hugs')">
+                    <span>🤗</span> Hugs
+                </button>
+                <button class="pamper-btn" onclick="pamper('warm')">
+                    <span>☕</span> Warm Drink
+                </button>
+            </div>
+
+            <!-- Quote box -->
+            <div class="quote-box" id="quoteBox">
+                <div class="quote" id="currentQuote">"You are stronger than you know, braver than you believe, and loved more than you can imagine."</div>
+                <div class="quote-author" id="quoteAuthor">- Alex</div>
+            </div>
+
+            <!-- Period care tips -->
+            <div class="tips-section">
+                <h3 class="tips-title">🌸 Self-Care Tips for You 🌸</h3>
+                <ul class="tips-list" id="tipsList">
+                    <li><span>🧣</span> Stay warm and cozy</li>
+                    <li><span>💧</span> Drink warm water</li>
+                    <li><span>🍫</span> Dark chocolate helps</li>
+                    <li><span>😴</span> Rest when needed</li>
+                    <li><span>🛀</span> Warm bath = relief</li>
+                    <li><span>💊</span> Take meds if needed</li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer" id="footer">
+                Made with infinite love by Alex 💕
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Default names
+        let gfName = "Sarah";
+        let yourName = "Alex";
+
+        // Update names function
+        function updateNames() {
+            gfName = document.getElementById('gfName').value || gfName;
+            yourName = document.getElementById('yourName').value || yourName;
+            
+            // Update heart text
+            document.getElementById('heartName').textContent = gfName;
+            
+            // Update greeting
+            document.getElementById('greeting').innerHTML = `🌸 ${gfName}'s Period Heart 🌸`;
+            
+            // Update comfort message
+            document.getElementById('comfortMessage').innerHTML = `You're so strong, ${gfName}!`;
+            
+            // Update footer
+            document.getElementById('footer').innerHTML = `Made with infinite love by ${yourName} 💕`;
+            
+            // Update quote author
+            document.getElementById('quoteAuthor').innerHTML = `- ${yourName}`;
+            
+            // Change quote
+            changeQuote();
+            
+            // Show success animation
+            createConfetti();
+        }
+
+        // Pamper function
+        function pamper(type) {
+            const messages = {
+                'massage': `💆‍♀️ Gently massaging ${gfName}'s head... Relax, beautiful!`,
+                'chocolate': `🍫 Unlocking unlimited chocolate for ${gfName}! Enjoy!`,
+                'cozy': `🧣 Wrapping ${gfName} in the coziest virtual blanket ever!`,
+                'music': `🎵 Playing ${gfName}'s favorite soothing melodies...`,
+                'hugs': `🤗 Sending unlimited virtual hugs to ${gfName}! 🤗🤗🤗`,
+                'warm': `☕ Preparing warm chocolate with marshmallows for ${gfName}!`
+            };
+            
+            // Show message
+            document.getElementById('comfortMessage').innerHTML = messages[type];
+            document.getElementById('subMessage').innerHTML = "You deserve all the pampering! 💝";
+            
+            // Add confetti
+            createConfetti();
+            
+            // Change quote
+            setTimeout(changeQuote, 1000);
+        }
+
+        // Change quote
+        function changeQuote() {
+            const quotes = [
+                `"You are stronger than you know, ${gfName}."`,
+                `"Take all the rest you need, beautiful."`,
+                `"Your body is magical and strong, ${gfName}."`,
+                `"Even on tough days, you shine bright."`,
+                `"You are loved more than words can say."`,
+                `"This too shall pass, be gentle with yourself."`,
+                `"You don't have to be strong all the time."`,
+                `"Chocolate and comfort are always available!"`
+            ];
+            
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('currentQuote').innerHTML = randomQuote;
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = ['#ff4d6d', '#ff8da1', '#ffb3c6', '#ffffff'][Math.floor(Math.random() * 4)];
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'float-heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                
+                const hearts = ['❤️', '💗', '💓', '💕', '💖', '💘', '💝'];
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 300);
+        }
+
+        // Rotating messages
+        function rotateMessages() {
+            const messages = [
+                `💗 ${gfName}, you're so strong!`,
+                `🌸 Take it easy today, ${gfName}`,
+                `🍫 Chocolate therapy activated!`,
+                `🧣 Stay warm and cozy`,
+                `💝 You are so loved!`,
+                `✨ You're magical, ${gfName}!`
+            ];
+            
+            let index = 0;
+            setInterval(() => {
+                index = (index + 1) % messages.length;
+                document.getElementById('subMessage').innerHTML = messages[index];
+            }, 4000);
+        }
+
+        // Initialize
+        window.onload = function() {
+            createFloatingHearts();
+            rotateMessages();
+            
+            // Set initial names
+            document.getElementById('heartName').textContent = gfName;
+        };
+    </script>
+</body>
+</html>
